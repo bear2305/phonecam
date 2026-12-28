@@ -21,4 +21,4 @@ sudo ./phonecam --clear    # fix a stuck camera
 
 If a browser or video app is still using the virtual camera, the script can't remove it. It will tell you to close the app and run `--clear` again.
 
-I checked the syntax, the help options, an unknown option and `--clear` with nothing to undo. I **couldn't test it with a real camera or phone**. To check recovery on your laptop, start it, close the terminal, wait a few seconds, and see whether your built-in camera is back.
+
