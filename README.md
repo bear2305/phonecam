@@ -1,5 +1,5 @@
 # phonecam
-using any phone as a web camera using any browser on you phone
+Use any phone as a web camera ,using any browser on you phone
 
 
 `phonecam` can recover from a stuck camera without a reboot. Linux *can* detect most ways of closing a program, so you get both automatic cleanup and a manual command.
