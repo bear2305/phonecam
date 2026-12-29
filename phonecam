@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # phonecam.sh - use your phone's camera as this laptop's webcam (Debian).
-# Run:  sudo ./phonecam.sh       Help: ./phonecam.sh --help
+# Run:  sudo ./phonecam       Help: ./phonecam --help
 set -euo pipefail
 
 PORT="${PORT:-8443}"
@@ -103,7 +103,7 @@ flock -n 9 || { echo "Already running. To stop it: sudo $SELF --clear"; exit 1; 
 
 # 1. Install what is missing
 PKGS=()
-for p in v4l2loopback-dkms ffmpeg python3 openssl "linux-headers-$(uname -r)"; do
+for p in v4l2loopback-dkms ffmpeg python3 openssl qrencode "linux-headers-$(uname -r)"; do
     dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || PKGS+=("$p")
 done
 if ((${#PKGS[@]})); then
@@ -295,7 +295,10 @@ chown nobody "$TMP/key.pem"
 chmod 644 "$TMP/cert.pem" "$TMP/server.py"
 
 echo
-echo "  On your phone (same Wi-Fi) open:  https://$IP:$PORT/$TOKEN"
+URL="https://$IP:$PORT/$TOKEN"
+qrencode -t ANSIUTF8 -m 2 "$URL" || echo "  (Could not draw the QR code. Type the link instead.)"
+echo
+echo "  On your phone (same Wi-Fi) scan the code or open:  $URL"
 echo "  Accept the certificate warning, then tap Start camera."
 echo "  On the laptop, choose 'Phone Camera' in the browser. Ctrl+C to stop."
 echo
